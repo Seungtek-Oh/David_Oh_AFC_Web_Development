@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms</title>
+</head>
+<body id="top">
+    <br>
+    <a target="_blank" href="http://google.com">Home</a>
+    <a href="contact.html" target="_blank">Contact Page</a>
+    <a href="#doggy">Where am I?</a>
+
+
+
+    <!-- action = where to send the data -->
+    <!-- method (verb) on how to send the data - what HTTP request to use -->
+    <form action="/sendData" method="GET">
+    <!-- 2 parts - inputs and button -->
+        <label
+        >First Name:
+            <input type="text" name="firstname" id="fname" />
+        </label>
+        <br />
+        <label for=""
+        >Age:
+            <input type="number" name="num" id="num" min="21" max="100"/>
+        </label>
+        <br>
+        <label
+        >Password:
+            <input type="password" 
+            name="pw" 
+            id="pw" 
+            minlength="8" 
+            maxlength-="10"
+            pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+            />
+        </label>
+        <br>
+        <label> Marital Status:
+            <input type="radio" name="married" id="" value="yes">Yes
+            <input type="radio" name="married" id="" value="no" checked>No
+            <input 
+                type="radio" 
+                name="married" 
+                id="" 
+                value="complicated"
+                />Complicated
+                <br>
+                <label>Favorite Colors:
+                    <input type="checkbox" name="colors" id="" value="blue">Blue
+                    <input type="checkbox" name="colors" id="" value="red">Red
+                    <input type="checkbox" name="colors" id="" value="green">Green
+                </label>
+
+        </label>
+        <br>
+        <label for="">Tell me about yourself:
+            <textarea name="bio" id="" cols="30" rows="5"></textarea>
+        </label>
+
+
+
+    <!-- button MUST be INSIDE the form -->
+        <br>
+        <br>
+        <button type="submit">Submit</button>
+        <button type="rest">Reset</button>
+    </form>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <h1 id="doggy"> I am here</h1>
+    <p>
+        <a href="#top">Back to the Top</a>
+    </p>
+</body>
+</html>
