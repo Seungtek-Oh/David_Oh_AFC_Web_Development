@@ -1,0 +1,56 @@
+<<<<<<< HEAD
+* {
+  margin:0;
+  padding:0;
+  border: none;
+}
+
+h6 {
+  color:darkgreen;
+  background-color:blueviolet;
+}
+
+h1 {
+  font-size: 45px;
+}
+
+.dog {
+  color: blue;
+}
+
+#cat {
+  /* border-color: red;
+  border-width: 20px;
+  border-style: ridge; */
+  border: 20px solid red;
+  border-top: none;
+  /* border-right: 20px solid red;
+  border-bottom: 20px solid red;
+  border-left: 20px solid red; */
+}
+
+/* input {
+  border: 10px solid ridge;
+  color: red;
+} */
+
+button {
+  background-color: red;
+}
+
+button[type="submit"] {
+  background-color: green;
+}
+
+#header2 {
+  border: 2px green solid;
+  /* padding-top: 100px;
+  margin-left: 50px; */
+  margin: 100px 10px;
+=======
+h6 {
+    color:darkgreen;
+    background-color:blueviolet;
+    
+>>>>>>> 83ca9b3 (project updates with css)
+}
