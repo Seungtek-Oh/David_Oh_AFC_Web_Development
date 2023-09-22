@@ -1,0 +1,51 @@
+/* body {
+    background-color: red;
+} */
+
+.div1 {
+    height: 200px;
+    width: 200px;
+    background: green;
+    position: relative;
+    top: 60px;
+    left: 50px;
+}
+
+.div2 {
+    height: 200px;
+    width: 200px;
+    background: red;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+
+
+
+
+/* .container {
+    height: 300px;
+    width: 300px;
+    background: grey;
+    position: relative;
+}
+
+.innerdiv {
+    height: 100px;
+    width: 100px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+    top: -50px;
+    left: -50px;
+} */
+
+h1 {
+    font-family: 'Butcherman', cursive;
+}
+
+i {
+    font-size: 100px;
+    color: red;
+}

@@ -1,0 +1,39 @@
+body {
+    background-color: gray;
+}
+
+h1:hover {
+    background-color: purple;
+}
+button:hover {
+    color: red;
+}
+
+input:focus {
+    padding-bottom: 100px;
+}
+
+input:focus {
+    background-color: purple;
+}
+
+button:active {
+    background-color: burlywood;
+    font-size: 40px;
+}
+
+h1:active {
+    font-size: 100px;
+}
+
+#img_container {
+    border: 2px solid blue;
+    width: 400px;
+    height: 400px;
+    margin: 10% auto;
+}
+
+img {
+    border: solid darkblue 2px;
+    width: 100%;
+}
