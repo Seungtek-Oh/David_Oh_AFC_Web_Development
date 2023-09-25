@@ -1,0 +1,16 @@
+* {
+    margin: 0;
+}
+
+.btn {
+    display: block;
+}
+
+
+h1 {
+    border: ridge red 10px;
+    width: 50%;
+    text-align: center;
+    width: 50%;
+    margin: 0 auto;
+}
