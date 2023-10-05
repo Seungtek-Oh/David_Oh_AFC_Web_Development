@@ -7,10 +7,20 @@
     <title>JQuery Demo</title>
 </head>
 <body>
-    <h1>I am the header</h1>
-    <h1>I am the 2nd header</h1>
-    <h1>I am the 3rd header</h1>
+    <form action="" method="get">
+        <label for="Likes">Like:</label>
+        <input type="text" name="likes" id="likes">
+        <br>
+        <label for="dislikes">Dislike:</label>
+        <input type="text" name-="dislikes" id="dislikes">
+        <button type="submit">Submit</button>
+    </form>
 
+    <!-- div for holding user input -->
+    <div>
+        <p>I Like: <span></span></p>
+        <p>I do not like: <span></span></p>
+    </div>
     <!-- paste your jQuery CDN above the js script -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script> 
     <script src="script.js"></script>
