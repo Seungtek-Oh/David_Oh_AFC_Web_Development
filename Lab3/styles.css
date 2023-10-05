@@ -1,33 +1,58 @@
 .navbar.brand {
-    width: 25px;
-    font-size: 1cm;
-    font-family: 'Roboto', sans-serif;
-  }
-  
-  .navbar-brand img {
-    height: 75px;
-    width: 75px;
-    margin: auto;
-  }
-  
-  body {
-    background-image: url("Assets/cafe_background.jpg");
-    background-repeat: no-repeat;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    background-size: cover;
-    -o-background-size: cover;
-    color:whitesmoke;
-    font-family: 'Roboto', sans-serif;
-  }
-  
-  div {
-    border: darkblue;
-  }
-  i {
-    font-size: 25px;
-    color: black;
-  }
-  /* font awesome is used under the contactus text on each page */
-  /* I chose this color theme as white with blue accents represents the colors and nature of Okinawa, Japan 
-  - which is the theme of my cafe */
+  width: 25px;
+  font-size: 1cm;
+  font-family: 'Roboto', sans-serif;
+}
+
+.navbar-brand img {
+  height: 75px;
+  width: 75px;
+  margin: auto;
+}
+
+body {
+  align-items: center;
+  background-image: url("Assets/cafe_background.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  color:whitesmoke;
+  font-family: 'Roboto', sans-serif;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+text-align: center;
+  -webkit-background-size: cover;
+}
+
+div {
+  border: darkblue;
+}
+
+i {
+  font-size: 25px;
+  color: black;
+}
+
+.slider {
+  margin: 50px auto;
+  width: 50%;
+}
+
+.image-box img {
+  width: 600px;
+  height: 800px;
+}
+
+.btn {
+  border: none;
+  outline: none;
+  background: whitesmoke;
+  padding: 10px 30px;
+  font-size: 20px;
+  color: black;
+  cursor: pointer;
+  margin: 10px auto;
+}
+
+.btn:hover{
+  background: #111;
+}
