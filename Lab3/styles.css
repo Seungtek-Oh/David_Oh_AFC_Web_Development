@@ -10,8 +10,7 @@
   margin: auto;
 }
 
-body {
-  align-items: center;
+body{
   background-image: url("Assets/cafe_background.jpg");
   background-repeat: no-repeat;
   background-size: cover;
@@ -19,40 +18,58 @@ body {
   font-family: 'Roboto', sans-serif;
   -moz-background-size: cover;
   -o-background-size: cover;
-text-align: center;
+  text-align: center;
   -webkit-background-size: cover;
 }
 
-div {
-  border: darkblue;
-}
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;400&display=swap");
 
-i {
-  font-size: 25px;
-  color: black;
-}
-
-.slider {
-  margin: 50px auto;
-  width: 50%;
-}
-
-.image-box img {
-  width: 600px;
-  height: 800px;
-}
-
-.btn {
-  border: none;
-  outline: none;
-  background: whitesmoke;
-  padding: 10px 30px;
-  font-size: 20px;
-  color: black;
+.cap:hover {
   cursor: pointer;
-  margin: 10px auto;
+  background-color: #f8f9f9;
+}
+.cap:active {
+  border-bottom: 2px solid #7d2ae8;
+  box-shadow: 0 0 10px 10px rgba(0, 0, 0, 0.1);
 }
 
-.btn:hover{
-  background: #111;
+.cap-active {
+  position: relative;
+  background-color: #f8f9f9;
+}
+.cap-active b {
+  color: #7d2ae8;
+}
+.cap-active::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid #7d2ae8;
+  width: 0%;
+  animation: linierRight 4.5s linear forwards;
+}
+
+@keyframes linierRight {
+  form {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.carousel-item {
+  animation: fade 3s ease;
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0.1;
+    filter: blur(2px);
+  }
+
+  100% {
+    opacity: 1;
+  }
 }
