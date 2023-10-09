@@ -22,8 +22,6 @@ body{
   -webkit-background-size: cover;
 }
 
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;400&display=swap");
-
 .cap:hover {
   cursor: pointer;
   background-color: #f8f9f9;
@@ -32,7 +30,6 @@ body{
   border-bottom: 2px solid #7d2ae8;
   box-shadow: 0 0 10px 10px rgba(0, 0, 0, 0.1);
 }
-
 .cap-active {
   position: relative;
   background-color: #f8f9f9;
@@ -49,7 +46,6 @@ body{
   width: 0%;
   animation: linierRight 4.5s linear forwards;
 }
-
 @keyframes linierRight {
   form {
     width: 0%;
@@ -58,11 +54,9 @@ body{
     width: 100%;
   }
 }
-
 .carousel-item {
   animation: fade 3s ease;
 }
-
 @keyframes fade {
   0% {
     opacity: 0.1;

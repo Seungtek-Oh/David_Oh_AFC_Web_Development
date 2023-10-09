@@ -4,6 +4,12 @@ document.querySelector(".carousel-control-next").onclick = () => plusSlide(1);
 const slides = document.querySelectorAll(".carousel-item");
 const caps = document.querySelectorAll(".cap");
 
+/* new Intl.NumberFormat('en-EN',{
+  style: 'currency',
+  currency: 'USD',
+}).format(menu[evalResult].price) */
+//not sure how to implement this without hardcoding in HTML
+
 // console.log(slides, caps);
 
 let slideIndex = 1;
