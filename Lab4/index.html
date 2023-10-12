@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <title>Yomi Coffee | Employee Information</title>
+    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css"/>
+</head>
+
+<body id="bootstrap-overrides">
+<div class="bg-image has-bg-img bg-blend">
+
+    <!-- navbar -->
+    <nav class="navbar navbar-light navbar-expand-lg bg-icon">
+        <div class="container-fluid">
+            <i class="fas fa-coffee" style="color: #ffffff;"></i>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link active" href="./index.html">Home</a>
+                    <a class="nav-link disabled text-secondary" href="./about.html">About</a>
+                    <a class="nav-link disabled text-secondary" href="./contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Form -->
+    <div class="row w-md-75 mx-auto container">
+        
+        <div class="col-12 text-center">
+            <h1>YOMI CAFE</h1>
+            <h2>Employee Information</h2>
+        </div>
+
+        <div class="form p-3 col-md-5 mx-md-5">
+            <form id="form-emp" class="row g-3 needs-validation">
+
+                <div class="col-md-6 text-center">
+                    <label for="inputFirstName" class="form-label">First Name</label>
+                    <input type="text" class="form-control input-data" id="inputFirstName" aria-label="First name"/>
+                </div>
+
+                <div class="col-md-6 text-center">
+                    <label for="inputLastName" class="form-label">Last Name</label>
+                    <input type="text" class="form-control input-data" id="inputLastName" aria-label="Last name"/>
+                </div>
+
+                <div class="col-12 text-center">
+                    <label for="inputAddress" class="form-label">Address</label>
+                    <input type="text" class="form-control input-data" id="inputAddress" placeholder="1234 Main St"/>
+                </div>
+
+                <div class="col-12 text-center">
+                    <label for="inputAddress2" class="form-label">Address 2</label>
+                    <input type="text" class="form-control input-data" id="inputAddress2" placeholder="Apartment, studio, or floor"/>
+                </div>
+
+                <div class="col-md-5 text-center">
+                    <label for="inputCity" class="form-label">City</label>
+                    <input type="text" class="form-control input-data" id="inputCity" placeholder="City"/>
+                </div>
+
+                <div class="col-md-5 text-center">
+                    <label for="inputState" class="form-label">State</label>
+                    <select id="inputState" class="form-select input-data">
+                        <option value="N/A" selected disabled hidden>Select state</option>
+                        <option value="AL">Alabama</option>
+                        <option value="AK">Alaska</option>
+                        <option value="AZ">Arizona</option>
+                        <option value="AR">Arkansas</option>
+                        <option value="CA">California</option>
+                        <option value="CO">Colorado</option>
+                        <option value="CT">Connecticut</option>
+                        <option value="DE">Delaware</option>
+                        <option value="DC">District Of Columbia</option>
+                        <option value="FL">Florida</option>
+                        <option value="GA">Georgia</option>
+                        <option value="HI">Hawaii</option>
+                        <option value="ID">Idaho</option>
+                        <option value="IL">Illinois</option>
+                        <option value="IN">Indiana</option>
+                        <option value="IA">Iowa</option>
+                        <option value="KS">Kansas</option>
+                        <option value="KY">Kentucky</option>
+                        <option value="LA">Louisiana</option>
+                        <option value="ME">Maine</option>
+                        <option value="MD">Maryland</option>
+                        <option value="MA">Massachusetts</option>
+                        <option value="MI">Michigan</option>
+                        <option value="MN">Minnesota</option>
+                        <option value="MS">Mississippi</option>
+                        <option value="MO">Missouri</option>
+                        <option value="MT">Montana</option>
+                        <option value="NE">Nebraska</option>
+                        <option value="NV">Nevada</option>
+                        <option value="NH">New Hampshire</option>
+                        <option value="NJ">New Jersey</option>
+                        <option value="NM">New Mexico</option>
+                        <option value="NY">New York</option>
+                        <option value="NC">North Carolina</option>
+                        <option value="ND">North Dakota</option>
+                        <option value="OH">Ohio</option>
+                        <option value="OK">Oklahoma</option>
+                        <option value="OR">Oregon</option>
+                        <option value="PA">Pennsylvania</option>
+                        <option value="RI">Rhode Island</option>
+                        <option value="SC">South Carolina</option>
+                        <option value="SD">South Dakota</option>
+                        <option value="TN">Tennessee</option>
+                        <option value="TX">Texas</option>
+                        <option value="UT">Utah</option>
+                        <option value="VT">Vermont</option>
+                        <option value="VA">Virginia</option>
+                        <option value="WA">Washington</option>
+                        <option value="WV">West Virginia</option>
+                        <option value="WI">Wisconsin</option>
+                        <option value="WY">Wyoming</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2 text-center">
+                    <label for="inputZip" class="form-label">Zip</label>
+                    <input type="text" class="form-control input-data" maxlength="5" id="inputZip"/>
+                </div>
+
+                <div class="row mx-auto g-1">
+                    <div class="col-md-3"></div>
+                    <div class="form-check col-md-2">
+                        <input class="form-check-input input-data" type="radio" name="flexRadioDefault" id="single" value="No" checked/>
+                        <label class="form-check-label" for="single">Single</label>
+                    </div>
+
+                    <div class="form-check col-md-2">
+                        <input class="form-check-input input-data" type="radio" name="flexRadioDefault" id="married" value="Yes"/>
+                        <label class="form-check-label" for="married">Married</label>
+                    </div>
+
+                    <div class="form-check col-md-2">
+                        <input class="form-check-input input-data" type="radio" name="flexRadioDefault" id="complicated" value="Complicated"/>
+                        <label class="form-check-label" for="complicated">Complicated</label>
+                    </div>
+                </div>
+
+                <div id="buttons" class="row g-1">
+                    <div class="text-center">
+                        <button id="submit-button" type="submit" class="btn btn-success">Submit</button>
+                        <button id="reset-button" type="reset" class="btn btn-danger">Reset</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive col-md-5 gx-1 gy-5">
+            <table class="table border border-warning-subtle rounded overflow-hidden text-center">
+                <thead class="table-light">
+                <tr class="table-light">
+                    <th class="col-1 text-center border-end">Del</th>
+                    <th class="col-4 ps-2">Last</th>
+                    <th class="col-4">First</th>
+                    <th class="col-2 text-center">State</th>
+                    <th class="col-1 text-center">Married</th>
+                </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+<script src="https://kit.fontawesome.com/61ffdbf19e.js" crossorigin="anonymous"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

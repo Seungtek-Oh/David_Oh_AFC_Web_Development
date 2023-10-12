@@ -1,0 +1,97 @@
+* {
+    box-sizing: border-box;
+}
+
+/* Two-Column */
+.column {
+    float: left;
+    width: 50%;
+    padding: 5px;
+}
+
+/* Removes Floats */
+.row::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+/* Standard Roboto Google font - clean and minimal */
+@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet');
+
+* {
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-sizing: border-box;
+}
+
+.container {
+    margin-top: 10px;
+}
+
+/* images */
+body {
+    background: #bbe6e4 !important;
+}
+
+/* Navbar */
+nav {
+    background-color: #ffdc9f;
+    border: #ffcc75 ridge 10px;
+}
+
+.nav-link, label, span, td, th, h1 {
+    font-family: 'Roboto', serif;
+}
+
+h1 {
+    color: #ffffff;
+    text-shadow: 3px 3px 6px #000000;
+}
+
+h2 {
+    color: #ffffff;
+    text-shadow: 2px 2px 4px #000000;
+}
+
+#bootstrap-overrides td,
+#bootstrap-overrides th {
+    color: #000000;
+}
+
+.nav-link, label, span,
+#bootstrap-overrides a.nav-link:link,
+#bootstrap-overrides a.nav-link:visited,
+#bootstrap-overrides a.nav-link:hover,
+#bootstrap-overrides a.nav-link:active {
+    color: rgb(0, 0, 0);
+}
+
+#bootstrap-overrides a.nav-link:hover {
+    background-color: #bbe6e4;
+    color: rgb(255, 255, 255);
+}
+
+/* Responsiveness */
+
+@media only screen and (max-width: 575px) {
+
+    div table {
+        margin-top: 5px;
+    }
+
+    .bg-image {
+        height: auto;
+    }
+
+    #logo {
+        width: 60px;
+        height: 80px;
+    }
+
+    nav a {
+        margin: auto;
+        font-size: 20px !important;
+    }
+}
