@@ -31,14 +31,22 @@
 }
 
 /* images */
-body {
-    background: #bbe6e4 !important;
+body{
+    background-image: url("Assets/cafe_background.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    color:whitesmoke;
+    font-family: 'Roboto', sans-serif;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    text-align: center;
+    -webkit-background-size: cover;
 }
 
 /* Navbar */
 nav {
-    background-color: #ffdc9f;
-    border: #ffcc75 ridge 10px;
+    background-color: #9fddff;
+    border: #ffcc75 solid 3px;
 }
 
 .nav-link, label, span, td, th, h1 {
@@ -65,7 +73,7 @@ h2 {
 #bootstrap-overrides a.nav-link:visited,
 #bootstrap-overrides a.nav-link:hover,
 #bootstrap-overrides a.nav-link:active {
-    color: rgb(0, 0, 0);
+    color: rgb(255, 255, 255);
 }
 
 #bootstrap-overrides a.nav-link:hover {
