@@ -53,17 +53,26 @@ app.get("/:dog", (req, res) => {
 });
 
 // post request
+// 5 data points - lname, married, fname, age, city
 app.post("/status", (req, res) => {
-    let {lname, married} = req.body
-    res.send(`${lname} id married: ${married}`)
+    // let {lname, married, fname, age, city} = req.body
+    // res.send(`${lname} is married: ${married}. Lives in ${city}. ${fname} is ${age} years old.`)
+let str = ""
+//     Object.keys(req.body).forEach(el => {
+//     str += req.body[el] + " "
+//     }
+// )
+for (let key in req.body){
+    str += `${key} : ${req.body[key]}\n`
+    console.log(key)
+}
+res.send(str)
 })
 
-/*
-// in order to use morgan
+/* In order to use morgan
 const logger = require("morgan")
-//app.use adds custom functionality to our app instance
-app.use(logger("dev"))
-*/
+app.use adds custom functionality to our app instance
+app.use(logger("dev")) */
 
 
 app.listen(port, ()=> console.log('Logger Server on port ${port}'));
