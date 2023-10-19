@@ -1,14 +1,5 @@
 var casual = require('casual');
 
-var sentence = casual.sentence;
-var city = casual.city;
-casual.define('point', function() {
-    return {
-        x: Math.random(),
-        y: Math.random()
-    };
-});
-
 var point = casual.point;
 
 console.log("Hello there " + casual.name + "!");
