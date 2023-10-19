@@ -1,0 +1,22 @@
+{
+  "name": "heartsproject",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Seungtek-Oh/David_Oh_AFC_Web_Development.git"
+  },
+  "author": "David Oh <seungtek.oh@gmail.com>",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Seungtek-Oh/David_Oh_AFC_Web_Development/issues"
+  },
+  "homepage": "https://github.com/Seungtek-Oh/David_Oh_AFC_Web_Development#readme",
+  "dependencies": {
+    "ascii-heart": "^2.0.0"
+  }
+}
