@@ -1,7 +1,5 @@
 var casual = require('casual');
 
-var point = casual.point;
-
 console.log("Hello there " + casual.name + "!");
 console.log("How was your trip to " + casual.country + "?");
 console.log("Did you get to visit " + casual.city + "?");
