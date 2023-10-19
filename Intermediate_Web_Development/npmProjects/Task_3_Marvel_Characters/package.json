@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "marvel": "^0.0.1",
+    "marvel-characters": "^1.0.3"
+  },
+  "name": "task_3_marvel_characters",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
