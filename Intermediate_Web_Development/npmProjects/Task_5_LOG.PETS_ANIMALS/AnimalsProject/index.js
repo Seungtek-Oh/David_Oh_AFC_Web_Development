@@ -24,3 +24,5 @@ if (result.length > 0) {
     // The filter did not find any matching elements
     console.log("No matches found.");
 }
+const fuzzyWuzzy = (bear) =>
+return `Was a ${bear}`
