@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EJS Demo</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <h1>I am the Home Page</h1>
+  
+    <h2><%= locals.dog ? dog : "meow" %></h2>
+    <%# I am a comment %>
+    <%# let animals = ["elephant", "dodo bird", "cat"]%>
+
+    <% animals.forEach(el =>{ %>
+      <p><%= el %></p>
+    <% }) %>
+
+    <% let {fname, lname, age } = person%>
+    <p>First Name: <%= fname %></p>
+    <p>Last Name: <%= lname %></p>
+    <p>Age: <%= age %></p>
+
+    <!-- we have an array of objects called people -->
+    <% people.forEach(el => { %>
+      <!-- el is an object -->
+      <% const keys = Object.keys(el)%>
+      <!-- keys is an array -->
+      <% keys.forEach(key =>{ %>
+        <!-- key represents each property in el -->
+        <p> <%= key %> : <%= el[key] %></p>
+      <% }) %>
+    <%})%>
+
+  </body>
+</html>
