@@ -1,5 +1,19 @@
 <%- include("partials/header", {title: "I am the Form Page"})%>
     
+
     <h1>Form Page</h1>
+
+    <form action="/submitData" method="post">
+    <label for=""
+    >Username:
+    <input type="text" name="username" id="" />
+    </label> 
+    <label for=""
+    >Password:
+    <input type="password" name="password" id="" />
+    </label> 
+    <button type="submit">Submit</button>
+    <button type="submit" formaction="/submitData" formmethod="GET">Submit with Get</button>
+    </form>
 
 <%- include("partials/footer")%>
