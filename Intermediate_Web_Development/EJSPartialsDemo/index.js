@@ -20,4 +20,8 @@ app.get("/contact", (req, res) => {
     res.render("contact.ejs");
 })
 
+app.get("/form", (req, res) => {
+    res.render("form.ejs");
+})
+
 app.listen(port, () => console.log(`EJS Partials Demo on port ${port}`));
