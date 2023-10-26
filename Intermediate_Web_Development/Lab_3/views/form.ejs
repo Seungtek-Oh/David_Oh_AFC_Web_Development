@@ -1,0 +1,23 @@
+<div class="p-2 container bg-dark border-2 rounded-top border-secondary-subtle text-center w-75">
+    <form class="container " action="/submitData" method="post">
+        <label class="radio-inline lead">
+            <input type="radio" name="currency" value="USD"
+                    <%= data.code === 'USD' ? 'checked' : '' %>> &nbsp;USD&nbsp;
+        </label>
+        <label class="radio-inline lead">
+            <input type="radio" name="currency" value="GBP"
+                    <%= data.code === 'GBP' ? 'checked' : '' %>> &nbsp;GBP&nbsp;
+        </label>
+        <label class="radio-inline lead">
+            <input type="radio" name="currency" value="EUR"
+                    <%= data.code === 'EUR' ? 'checked' : '' %>> &nbsp;EUR&nbsp;
+        </label>
+        <div class="my-1 lead">
+            <button type="submit" class="btn btn-success my-1">Get Price</button>
+        </div>
+    </form>
+    <div>
+        <p class="lead">This is the current price:</p>
+        <p class="lead"><%= data.rate %></p>
+    </div>
+</div>

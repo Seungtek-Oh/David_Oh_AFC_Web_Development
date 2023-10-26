@@ -1,0 +1,30 @@
+<%- include("partials/header", {title: "BitCoin Price App"})%>
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>BitCoin Price App</title>
+    </head>
+    <body>
+        <div class="p-2 container bg-light border-2 border-secondary-subtle text-center w-75">
+            <form class="container" action="/getPrice" method="get">
+                <label for="usd"><input type="radio" id="usd" name="currency" value="USD" <% if (selectedCurrency === '$') { %>checked<% } %>> USD</label>
+                <label for="gbp"><input type="radio" id="gbp" name="currency" value="GBP" <% if (selectedCurrency === '£') { %>checked<% } %>> GBP</label>
+                <label for="eur"><input type="radio" id="eur" name="currency" value="EUR" <% if (selectedCurrency === '€') { %>checked<% } %>> EUR</label>
+                <div class="my-1 lead">
+                <button type="submit">Get Price</button>
+                </div>
+            </form>
+            <div id="price">
+                <% if (bitcoinPrice) { %>
+                    <div class="my-1 lead">
+                    <p>This is the current price: </p>
+                        <%= selectedCurrency %> <%= bitcoinPrice %></p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+        
+<%- include("partials/footer") %>

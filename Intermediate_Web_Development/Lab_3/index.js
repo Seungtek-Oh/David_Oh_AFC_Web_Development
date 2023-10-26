@@ -1,46 +1,56 @@
-const express = require("express")
-const app = express()
-const port = process.env.PORT || 3000
-const baseUrl = "https://api.coindesk.com/v1/bpi/currentprice.json"
+const express = require('express');
+const fetch = require('node-fetch');
+const cookieParser = require('cookie-parser');
+const app = express();
+const port = process.env.PORT || 3000;
 
-app.use(express.static("public"))
-app.use(express.json())
-app.use(express.urlencoded({extended: true}))
+app.set('view engine', 'ejs');
+app.use(express.static('public'));
+app.use(cookieParser());
 
-app.get("/", (req, res) => {
-    res.redirect("/home")
-})
+app.get('/', (req, res) => {
+    const selectedCurrency = req.cookies.currency || 'USD';
+    res.render('index', { bitcoinPrice: null, selectedCurrency });
+});
 
-app.get("/home", (req, res) =>{
-    res.render("home.ejs", {data: "https://api.coindesk.com/v1/bpi/currentprice.json"})
-})
+app.get('/getPrice', async (req, res) => {
+    try {
+        const currency = req.query.currency || 'USD';
+        const response = await fetch('https://api.coindesk.com/v1/bpi/currentprice.json');
+        const data = await response.json();
 
-app.get("/getPrice", (req, res) => {
-    // console.log("Button Clicked")
-    let route = "currentprice.json"
-    let endpoint = `${baseUrl}/${route}`
-    fetch(endpoint) // fetch (access) our endpoint
-    .then(response => { 
-        // probably receiving JSON
-        if(response.ok){
-        return response.json() // send to next part of the chain
-        } else {
-            throw Error("Issues with request")
+        let bitcoinPrice;
+        let selectedCurrency;
+
+
+        switch (currency) {
+            case 'USD':
+                bitcoinPrice = parseFloat(data.bpi.USD.rate_float).toFixed(2);
+                selectedCurrency = "$";
+                break;
+            case 'GBP':
+                bitcoinPrice = parseFloat(data.bpi.GBP.rate_float).toFixed(2);
+                selectedCurrency = "£";
+                break;
+            case 'EUR':
+                bitcoinPrice = parseFloat(data.bpi.EUR.rate_float).toFixed(2);
+                selectedCurrency = "€";
+                break;
+            default:
+                bitcoinPrice = 'Invalid currency';
+                selectedCurrency = 'USD'; // Default to USD for invalid currency
         }
-    })
-    .then(parsedData => { 
-        // do something with parsed data
-        let priceUrl = parsedData.message 
-        res.render("home.ejs", {data: priceUrl})
-    })
-    .catch(err => {
-        console.log(err);
-        res.render("error.ejs")
-    })
-})
 
-app.get("*", (req, res) => {
-    res.render("error.ejs")
-})
+        // Set a cookie to remember the selected currency
+        res.cookie('currency', selectedCurrency);
 
-app.listen(port, () => console.log(`Bitcoin Price API on port ${port}`))
+        res.render('index', { bitcoinPrice, selectedCurrency });
+    } catch (error) {
+        console.error(error);
+        res.render('index', { bitcoinPrice: 'Error fetching Bitcoin price.' });
+    }
+});
+
+app.listen(port, () => {
+    console.log(`Server is running on port ${port}`);
+});

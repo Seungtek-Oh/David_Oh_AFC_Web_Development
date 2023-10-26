@@ -1,3 +1,10 @@
 body {
-    background-color: rgb(113, 198, 255);
+    align-items: center;
+    background-color: rgb(165, 215, 249);
+    font-family: 'Roboto', sans-serif;
+    text-align: center;
+}
+
+h1 {
+    
 }
