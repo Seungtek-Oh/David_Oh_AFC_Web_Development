@@ -1,0 +1,18 @@
+<%- include("partials/header", {title: "The Now Playing Site"})%>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+</head>
+<body>
+    <h1>Your one-stop shop for all movies playing in theaters now!</h1>
+    <form action="/now-playing">
+        <button type="submit">Now Playing</button>
+    </form>
+</body>
+</html>
+
+<%- include("partials/footer") %>

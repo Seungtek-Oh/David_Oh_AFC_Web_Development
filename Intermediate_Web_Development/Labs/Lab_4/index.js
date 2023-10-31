@@ -2,25 +2,23 @@ require("dotenv").config();
 const express = require("express");
 const app = express();
 const port = process.env.PORT || 3000;
-// configurqtion data imported from config.js
-const {url, options} = require('./config')
+const {url, options} = require('./config');
+
+app.set('view engine', 'ejs');
+app.use(express.static('public'));
 
 app.get("/", (req, res) => {
-    res.redirect("/home")
+    res.render('index');
 });
 
-app.get("/home", (req, res) => {
-    res.render("home.ejs")
-});
-
-app.get("/nowplaying", (req, res) => {
+app.get("/now-playing", (req, res) => {
     // what are we trying to do here? We moved the fetch above into the /nowplaying
     fetch(url, options)
     .then((response) => {
         if (response.ok) {
             return response.json();
         } else {
-            throw Error("Unable to get data from database")
+            throw Error("Unable to get data from database.")
         }
     })
     .then((data) => {
@@ -28,6 +26,18 @@ app.get("/nowplaying", (req, res) => {
         res.render("results.ejs", {data: data.results});
     })
     .catch((err) => console.log("error:" + err));
+});
+
+app.get('/search', async (req, res) => {
+    try {
+        const query = req.query.q;
+        const response = await
+        fetch(`https://api.themoviedb.org/3/search/movie?api_key=${TMDB_TOKEN}&query=${query}`);
+        const data = await response.json();
+        res.render('results', {movies: data.results });
+    } catch (error) {
+        res.render('error', { message: "Unable to get data from database."});
+    }
 });
 
 app.get("*", (req, res) => {
