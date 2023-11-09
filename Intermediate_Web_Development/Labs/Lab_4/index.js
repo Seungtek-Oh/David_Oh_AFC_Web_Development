@@ -1,4 +1,4 @@
-require("dotenv").config();
+require('dotenv').config();
 const express = require("express");
 const app = express();
 const port = process.env.PORT || 3000;
@@ -39,6 +39,7 @@ app.get('/search', async (req, res) => {
         res.render('error', { message: "Unable to get data from database."});
     }
 });
+
 
 app.get("*", (req, res) => {
     res.render("error.ejs")

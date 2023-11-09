@@ -1,6 +1,11 @@
-body {
-    align-items: center;
-    background-color: rgb(165, 215, 249);
+body{
+    background-image: url("public/lights.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    color:whitesmoke;
     font-family: 'Roboto', sans-serif;
+    -moz-background-size: cover;
+    -o-background-size: cover;
     text-align: center;
-}
+    -webkit-background-size: cover;
+  }

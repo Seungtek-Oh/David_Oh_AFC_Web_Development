@@ -13,17 +13,11 @@
             <a class="nav-link" href="/now-playing">Now Playing</a>
           </li>
         </ul>
-        <form action="/search" class="d-flex" role="search">
+        <form action="/search" class="d-flex" role="search" method="GET">
           <input 
-            class="form-control me-2" 
-            type="search" 
-            placeholder="" 
-            aria-label="Search" 
-            name="search_bar"
+            class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="query"
           />
-          <button class="btn btn-outline-success" type="submit">
-            Search
-        </button>
+          <button class="btn btn-outline-success" type="submit"> Search </button>
         </form>
       </div>
     </div>
