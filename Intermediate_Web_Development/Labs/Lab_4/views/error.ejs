@@ -1,1 +1,14 @@
-<h1>Sorry - you have accessed a part of the website that does not exist. Please hit your browser's previous button to return to the last working page.</h1>
+<%- include('./partials/header') -%>
+<%- include('./partials/navbar') -%>
+<div class="row h-100">
+    <div class="my-auto">
+        <div class="error-page-text text-center text-uppercase">
+            <h1>the page you were looking for</h1>
+            <h1>does not exist</h1>
+        </div>
+        <div class="error-page-text text-center text-uppercase mt-3">
+            <h1>go back to the <a href="/home">home</a> page</h1>
+        </div>
+    </div>
+</div>
+<%- include('./partials/footer') -%>

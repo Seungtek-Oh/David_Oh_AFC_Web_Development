@@ -1,20 +1,15 @@
-<%- include("partials/header", {title: "The Now Playing Site"})%>
+<%- include('./partials/header') -%>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Page</title>
-</head>
-<body>
-    <div class="p-2 container bg-light border-2 border-secondary-subtle text-center w-75">
-    <h1>Your one-stop shop for all movies playing in theaters now!</h1>
-    <form action="/now-playing">
-        <button type="submit">Now Playing</button>
-    </form>
+<% const randomNum = Math.trunc(Math.random() * (data.length - 0)); %>
+
+<% let image = `https://image.tmdb.org/t/p/w500/${data[randomNum].poster_path}` %>
+<div class="bg-image">
+    <div class="d-flex align-items-center justify-content-center" style="height: 75vh">
+        <form action="/movies" method="post">
+            <div class="my-1 lead">
+                <button class="button-showing-now" type="submit" class="btn btn-success">Now Playing</button>
+            </div>
+        </form>
+    </div>
 </div>
-</body>
-</html>
-
-<%- include("partials/footer") %>
+<%- include('./partials/footer') -%>

@@ -1,48 +1,67 @@
-require('dotenv').config();
-const express = require("express");
+const express = require('express');
 const app = express();
 const port = process.env.PORT || 3000;
-const {url, options} = require('./config');
 
-app.set('view engine', 'ejs');
+require('dotenv').config()
+
 app.use(express.static('public'));
+app.use(express.json());
+app.use(express.urlencoded({extended: true}));
 
-app.get("/", (req, res) => {
-    res.render('index');
+
+const urlNowPlaying = 'https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1';
+
+options = {
+    method: 'GET',
+    headers: {
+        accept: 'application/json',
+        Authorization: process.env.TMDB_TOKEN
+    }
+};
+
+const getData = async function (url) {
+    try {
+        const response = await fetch(url, options);
+        if (!response.ok) console.log('something went wrong')
+        const obj = await response.json();
+        return obj;
+    } catch (error) {
+        console.error(error);
+        return 0;
+    }
+};
+
+const render = async function (req, res, page, url) {
+    const data = await getData(url);
+    if (!data || data.total_results === 0) return res.render('error.ejs', {error: 'something went wrong. error from fetch'});
+    return res.render(page, {data: data.results});
+}
+
+app.get('/', (req, res) => {
+    res.redirect('/home');
 });
 
-app.get("/now-playing", (req, res) => {
-    // what are we trying to do here? We moved the fetch above into the /nowplaying
-    fetch(url, options)
-    .then((response) => {
-        if (response.ok) {
-            return response.json();
-        } else {
-            throw Error("Unable to get data from database.")
-        }
-    })
-    .then((data) => {
-        // what do we want to do with the parsed data?
-        res.render("results.ejs", {data: data.results});
-    })
-    .catch((err) => console.log("error:" + err));
+app.get('/home', async (req, res) => {
+    return render(req, res, 'index.ejs', urlNowPlaying)
+});
+
+app.get('/now-playing', async (req, res) => {
+    return render(req, res, 'results.ejs', urlNowPlaying)
 });
 
 app.get('/search', async (req, res) => {
-    try {
-        const query = req.query.q;
-        const response = await
-        fetch(`https://api.themoviedb.org/3/search/movie?api_key=${TMDB_TOKEN}&query=${query}`);
-        const data = await response.json();
-        res.render('results', {movies: data.results });
-    } catch (error) {
-        res.render('error', { message: "Unable to get data from database."});
-    }
+    const urlSearch = `https://api.themoviedb.org/3/search/movie?query=${req.query.search}1`;
+    return render(req, res, 'results.ejs', urlSearch)
 });
 
-
-app.get("*", (req, res) => {
-    res.render("error.ejs")
+app.post('/movies', async (req, res) => {
+    return render(req, res, 'results.ejs', urlNowPlaying)
 });
 
-app.listen(port, () => console.log(`Movie app on port ${port}`));
+app.get('*', (req, res) => {
+    res.render('error.ejs', {error: `default error page`});
+});
+
+app.listen(port, () => {
+    console.log(`Now Playing server running on port ${port}`);
+});

@@ -1,15 +1,26 @@
-<h1>Results</h1>
+<%- include('./partials/header') -%>
 
-<!-- we have an array of objects -->
-<!-- how do we iterate to get just the title? -->
-<% data.forEach(element => { %>
-  <!-- one way -->
-  <%# let image = `https://image.tmdb.org/t/p/w200/${element.poster_path}` %>
-  <div>
-    <h1><%= element.title %></h1>
-    <p><%= element.overview%></p>
-    <p><%= element.vote_average%></p>
-    <img src="https://image.tmdb.org/t/p/w200/<%= element.poster_path%>" 
-          alt=<%= element.title %>>
-  </div> 
-<% }) %>
+<div class="bg-now">
+    <% data.forEach(e => { %>
+        <div class="bg-0"
+             style="background-image: url('<%= e.poster_path ? `https://image.tmdb.org/t/p/w500/${e.poster_path}` : 'images/poster.jpg' %>');">
+            <ul class="text-center w-75" style="list-style-type: none;">
+                <li class="title text-light rounded-top p-1"><%= e.title %></li>
+                <li>
+                    <% for (let i = 1; i <= 10; i++) { %>
+                        <% if (i <= Math.trunc(e.vote_average)) { %>
+                            <i class="fa fa-light fa-star" style="color: #ecf005;"></i>
+                        <% } else { %>
+                            <i class="fa fa-regular fa-star" style="color: #ecf005;"></i>
+                        <% } %>
+                    <% } %>
+                </li>
+                <li class="rounded-bottom p-3" <%= e.overview.length > 300 ? 'style="font-size:1.5vw"' : '' %>>
+                    <%= e.overview %>
+                </li>
+            </ul>
+        </div>
+    <% }) %>
+</div>
+
+<%- include('./partials/footer', {fixed: false}) -%>
