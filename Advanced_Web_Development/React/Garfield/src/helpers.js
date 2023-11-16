@@ -25,6 +25,4 @@ const garfieldHates = [
   "Jon singing in the shower",
 ];
 
-export {aboutJonArbuckle}
-export {garfieldFavorites}
-export {garfieldHates}
+export {aboutJonArbuckle, garfieldFavorites, garfieldHates};

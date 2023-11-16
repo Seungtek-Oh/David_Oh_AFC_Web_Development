@@ -1,12 +1,12 @@
-const Garfield = (props) => {
+const GarfieldHates = (props) => {
 
-    let results = props.garfield.map((el, i) => {
+    let results = props.garfieldHates.map((el, i) => {
         return <li key={i}>{el}</li>
     })
 
     return (
         <>
-            <h1>Reasons why I am learning:</h1>
+            <h1>Things that Garfield hates</h1>
             <ul>
                 {results}
             </ul>
@@ -14,4 +14,4 @@ const Garfield = (props) => {
     )
 }
 
-export default Garfield;
+export default GarfieldHates;
