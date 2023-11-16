@@ -1,4 +1,4 @@
-import BullDog from "./assets/bulldog.jpeg"
+import  HelloWorld from "./assets/hello_world.jpeg"
 import "./App.css"
 import Favorites from "./components/Favorites";
 
@@ -9,8 +9,8 @@ import {favorites} from "./helpers"
 const App = () => {
   return (
     <>
-      <h1> A few of my Favoritee things</h1>
-      <img src={BullDog} alt="bulldog" />
+      <h1> A few of my Favorite things</h1>
+      <img src={HelloWorld} alt="HelloWorld" />
       <Favorites favorites={favorites}/>
     </>
   );
