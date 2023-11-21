@@ -1,0 +1,31 @@
+div {
+  text-align: center;
+}
+
+h1 {
+  font-size: 54px;
+}
+
+p {
+  font-size: 46px;
+}
+
+.App {
+  font-family: Georgia;
+  text-align: center;
+}
+
+.dice-container {
+  color: red;
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 20px;
+}
+
+button {
+  background-color: whitesmoke;
+  font-family:Georgia;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
