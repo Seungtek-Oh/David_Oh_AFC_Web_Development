@@ -1,0 +1,9 @@
+#dog_image-container {
+  width: 500px;
+  margin: 0 500px;
+  box-shadow: 2px 2px 30px white;
+}
+
+#dog_image-container {
+  width: 100%;
+}
