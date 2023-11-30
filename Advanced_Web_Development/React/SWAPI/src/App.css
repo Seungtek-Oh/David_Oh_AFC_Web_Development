@@ -1,0 +1,74 @@
+html, body, #root {
+  color: black;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+  .submitButton {
+    background-color: #4CAF50;
+    color: white; 
+    padding: 10px 15px; 
+    border: none;
+    border-radius: 5px; 
+    cursor: pointer;
+  }
+  
+  .resetButton {
+    background-color: #f44336; 
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .submitButton:hover,
+  .resetButton:hover {
+    opacity: 0.8;
+  }
+
+.App {
+  height: 100vh;
+  background-image: url('./assets/star_wars_background.jpeg');
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+.table-container {
+  margin: 20px auto;
+  width: 80%;
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 100%;
+  background-color: #f8f8f8;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+th {
+  background-color: #4CAF50;
+  color: white;
+  text-align: center;
+  padding: 12px 15px;
+}
+
+td {
+  border-top: 1px solid #ddd;
+  padding: 12px 15px;
+  color: #333;
+}
+
+tr:nth-child(even){
+  background-color: #e7ffe7;
+}
+
+tr:hover {
+  background-color: #d1ffd1;
+}
