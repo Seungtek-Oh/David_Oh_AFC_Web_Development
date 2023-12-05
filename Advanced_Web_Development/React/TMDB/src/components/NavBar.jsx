@@ -28,86 +28,84 @@ function NavBar(props) {
     setMobileOpen((prevState) => !prevState);
   };
 
-  // const drawer = (
-  //   <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
-  //     <Typography variant="h6" sx={{ my: 2 }}>
-  //       MUI
-  //     </Typography>
-  //     <Divider />
-  //     <List>
-  //       {navItems.map((item) => (
-  //         <ListItem key={item} disablePadding>
-  //           <ListItemButton sx={{ textAlign: 'center' }}>
-  //             <ListItemText primary={item} />
-  //           </ListItemButton>
-  //         </ListItem>
-  //       ))}
-  //     </List>
-  //   </Box>
-  // );
+  const drawer = (
+    <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
+      <Typography variant="h6" sx={{ my: 2 }}>
+        MUI
+      </Typography>
+      <Divider />
+      <List>
+        {navItems.map((item) => (
+          <ListItem key={item} disablePadding>
+            <ListItemButton sx={{ textAlign: 'center' }}>
+              <ListItemText primary={item} />
+            </ListItemButton>
+          </ListItem>
+        ))}
+      </List>
+    </Box>
+  );
 
-  // const container = window !== undefined ? () => window().document.body : undefined;
+  const container = window !== undefined ? () => window().document.body : undefined;
 
   return (
-    <>
-    <h1>Hi</h1></>
-    // <Box sx={{ display: 'flex' }}>
-    //   <CssBaseline />
-    //   <AppBar component="nav">
-    //     <Toolbar>
-    //       <IconButton
-    //         color="inherit"
-    //         aria-label="open drawer"
-    //         edge="start"
-    //         onClick={handleDrawerToggle}
-    //         sx={{ mr: 2, display: { sm: 'none' } }}
-    //       >
-    //         <MenuIcon />
-    //       </IconButton>
-    //       <Typography
-    //         variant="h6"
-    //         component="div"
-    //         sx={{ flexGrow: 1, display: { xs: 'none', sm: 'block' } }}
-    //       >
-    //         MUI
-    //       </Typography>
-    //       <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
-    //         {navItems.map((item) => (
-    //             <Link href={`/${item.toLocaleLowerCase()}`}>
-    //           <Button key={item} sx={{ color: '#fff' }}>
-    //             {item}
-    //           </Button>
-    //           </Link>
-    //         ))}
-    //       </Box>
-    //     </Toolbar>
-    //   </AppBar>
-    //   <nav>
-    //     <Drawer
-    //       container={container}
-    //       variant="temporary"
-    //       open={mobileOpen}
-    //       onClose={handleDrawerToggle}
-    //       ModalProps={{
-    //         keepMounted: true, // Better open performance on mobile.
-    //       }}
-    //       sx={{
-    //         display: { xs: 'block', sm: 'none' },
-    //         '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth },
-    //       }}
-    //     >
-    //       {drawer}
-    //     </Drawer>
-    //   </nav>
-    //   <Box component="main" sx={{ p: 3 }}>
-    //     <Toolbar />
-    //     <Typography>
-    //       Welcome to the 'Now Playing' Movie Site.
+    <Box sx={{ display: 'flex' }}>
+      <CssBaseline />
+      <AppBar component="nav">
+        <Toolbar>
+          <IconButton
+            color="inherit"
+            aria-label="open drawer"
+            edge="start"
+            onClick={handleDrawerToggle}
+            sx={{ mr: 2, display: { sm: 'none' } }}
+          >
+            <MenuIcon />
+          </IconButton>
+          <Typography
+            variant="h6"
+            component="div"
+            sx={{ flexGrow: 1, display: { xs: 'none', sm: 'block' } }}
+          >
+            TMDB Web App
+          </Typography>
+          <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
+            {navItems.map((item) => (
+                <Link href={`/${item.toLocaleLowerCase()}`}>
+              <Button key={item} sx={{ color: '#fff' }}>
+                {item}
+              </Button>
+              </Link>
+            ))}
+          </Box>
+        </Toolbar>
+      </AppBar>
+      <nav>
+        <Drawer
+          container={container}
+          variant="temporary"
+          open={mobileOpen}
+          onClose={handleDrawerToggle}
+          ModalProps={{
+            keepMounted: true, // Better open performance on mobile.
+          }}
+          sx={{
+            display: { xs: 'block', sm: 'none' },
+            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth },
+          }}
+        >
+          {drawer}
+        </Drawer>
+      </nav>
+      <Box component="main" sx={{ p: 3 }}>
+        <Toolbar />
+        <Typography>
+          Welcome to the 'Now Playing' Movie Site.
 
-    //       Here, you will find all current films being played in theatres now!
-    //     </Typography>
-    //   </Box>
-    // </Box>
+          Here, you will find all current films being played in theatres now!
+        </Typography>
+      </Box>
+    </Box>
   );
 }
 

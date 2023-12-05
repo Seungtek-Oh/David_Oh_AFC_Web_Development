@@ -4,7 +4,6 @@ import NavBar from "./components/NavBar";
 import React from 'react';
 import Results from "./components/Results";
 import { Routes, Route, BrowserRouter as Router } from "react-router-dom";
-import ThemeProvider from '@mui/material/styles/ThemeProvider';
 import Theme from "./components/Theme";
 
 const App = () => {
@@ -13,7 +12,6 @@ const App = () => {
 
   return (
     <>
-    {/* <ThemeProvider theme={<Theme/>}> */}
       <NavBar />
       <Router>
         <Routes>
@@ -23,7 +21,6 @@ const App = () => {
           <Route path="/search/movie" element={<Results />} />
         </Routes>
       </Router>
-    {/* </ThemeProvider> */}
     </>
   );
 };
