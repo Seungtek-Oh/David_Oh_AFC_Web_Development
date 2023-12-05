@@ -1,120 +1,80 @@
+import React from "react";
+import {
+  AppBar,
+  Toolbar,
+  Typography,
+  Button,
+  InputBase,
+  Box,
+  IconButton,
+} from "@mui/material";
+import { Search as SearchIcon } from "@mui/icons-material";
+// import { useNavigate } from 'react-router-dom';
 
-import * as React from 'react';
-import PropTypes from 'prop-types';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import CssBaseline from '@mui/material/CssBaseline';
-import Divider from '@mui/material/Divider';
-import Drawer from '@mui/material/Drawer';
-import IconButton from '@mui/material/IconButton';
-import Link from '@mui/material/Link';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemText from '@mui/material/ListItemText';
-import MenuIcon from '@mui/icons-material/Menu';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
+const MyAppBar = () => {
+  const [searchValue, setSearchValue] = React.useState("");
+  // const navigate = useNavigate();
 
-const drawerWidth = 240;
-const navItems = ['Movie Project', 'Now Playing'];
-
-function NavBar(props) {
-  const { window } = props;
-  const [mobileOpen, setMobileOpen] = React.useState(false);
-
-  const handleDrawerToggle = () => {
-    setMobileOpen((prevState) => !prevState);
+  const handleSearchChange = (event) => {
+    setSearchValue(event.target.value);
   };
 
-  const drawer = (
-    <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
-      <Typography variant="h6" sx={{ my: 2 }}>
-        MUI
-      </Typography>
-      <Divider />
-      <List>
-        {navItems.map((item) => (
-          <ListItem key={item} disablePadding>
-            <ListItemButton sx={{ textAlign: 'center' }}>
-              <ListItemText primary={item} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
-    </Box>
-  );
+  const handleSearchSubmit = (event) => {
+    event.preventDefault();
+    // Add search logic here
+    console.log("Search:", searchValue);
+  };
 
-  const container = window !== undefined ? () => window().document.body : undefined;
+  // const handleHomeClick = () => {
+  //   navigate('/');
+  // };
 
   return (
-    <Box sx={{ display: 'flex' }}>
-      <CssBaseline />
-      <AppBar component="nav">
-        <Toolbar>
-          <IconButton
-            color="inherit"
-            aria-label="open drawer"
-            edge="start"
-            onClick={handleDrawerToggle}
-            sx={{ mr: 2, display: { sm: 'none' } }}
-          >
-            <MenuIcon />
-          </IconButton>
-          <Typography
-            variant="h6"
-            component="div"
-            sx={{ flexGrow: 1, display: { xs: 'none', sm: 'block' } }}
-          >
-            TMDB Web App
-          </Typography>
-          <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
-            {navItems.map((item) => (
-                <Link href={`/${item.toLocaleLowerCase()}`}>
-              <Button key={item} sx={{ color: '#fff' }}>
-                {item}
-              </Button>
-              </Link>
-            ))}
-          </Box>
-        </Toolbar>
-      </AppBar>
-      <nav>
-        <Drawer
-          container={container}
-          variant="temporary"
-          open={mobileOpen}
-          onClose={handleDrawerToggle}
-          ModalProps={{
-            keepMounted: true, // Better open performance on mobile.
-          }}
-          sx={{
-            display: { xs: 'block', sm: 'none' },
-            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth },
-          }}
-        >
-          {drawer}
-        </Drawer>
-      </nav>
-      <Box component="main" sx={{ p: 3 }}>
-        <Toolbar />
-        <Typography>
-          Welcome to the 'Now Playing' Movie Site.
-
-          Here, you will find all current films being played in theatres now!
+    <AppBar position="static">
+      <Toolbar>
+        <Button color="inherit" onClick={() => console.log("Button 1 clicked")}>
+          My Movie App
+        </Button>
+        <Button color="inherit" onClick={() => console.log("Button 2 clicked")}>
+          Now Playing
+        </Button>
+        <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+          TMDB Movie App
         </Typography>
-      </Box>
-    </Box>
+        <Box sx={{ display: "flex", alignItems: "center" }}>
+          <Box sx={{ position: "relative", marginRight: 2 }}>
+            <InputBase
+              placeholder="Search…"
+              inputProps={{ "aria-label": "search" }}
+              value={searchValue}
+              onChange={handleSearchChange}
+              sx={{
+                color: "inherit",
+                "& .MuiInputBase-input": {
+                  padding: 1,
+                  paddingLeft: `calc(1em + ${(theme) => theme.spacing(4)})`,
+                  transition: (theme) => theme.transitions.create("width"),
+                  width: "100%",
+                  [(theme) => theme.breakpoints.up("sm")]: {
+                    width: "12ch",
+                    "&:focus": {
+                      width: "20ch",
+                    },
+                  },
+                },
+              }}
+            />
+            <IconButton
+              onClick={handleSearchSubmit}
+              sx={{ position: "absolute", right: 0, top: 0, color: "inherit" }}
+            >
+              <SearchIcon />
+            </IconButton>
+          </Box>
+        </Box>
+      </Toolbar>
+    </AppBar>
   );
-}
-
-NavBar.propTypes = {
-  /**
-   * Injected by the documentation to work in an iframe.
-   * You won't need it on your project.
-   */
-  window: PropTypes.func,
 };
 
-export default NavBar;
+export default MyAppBar;
