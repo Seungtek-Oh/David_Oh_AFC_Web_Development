@@ -22,27 +22,6 @@ const Results = ({ apiKey }) => {
   };
 
   const navigate = useNavigate();
-
-  // useEffect(() => {
-  //   const queryParams = new URLSearchParams(location.search);
-  //   const query = queryParams.get('query');
-  
-  //   if (query) {
-  //     searchMovies(query)
-  //       .then((data) => setMovies(data))
-  //       .catch((error) => {
-  //         console.error("Error fetching search results", error);
-  //         navigate('./Error.jsx');
-  //       });
-  //   } else {
-  //     getNowPlaying()
-  //       .then((data) => setMovies(data))
-  //       .catch((error) => {
-  //         console.error("Error fetching now playing movies", error);
-  //         navigate('./Error.jsx');
-  //       });
-  //   }
-  // }, [location, navigate]);
   
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
@@ -58,13 +37,13 @@ const Results = ({ apiKey }) => {
         }
   
         if (data.length === 0) {
-          navigate('/error'); // Replace '/error' with the correct route path for Error.jsx
+          navigate('/error'); 
         } else {
           setMovies(data);
         }
       } catch (error) {
         console.error("Error fetching movies", error);
-        navigate('/error'); // Replace '/error' with the correct route path for Error.jsx
+        navigate('/error');
       }
     };
   
