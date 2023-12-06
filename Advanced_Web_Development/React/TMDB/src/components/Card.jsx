@@ -12,12 +12,19 @@ export default function ImgMediaCard({
   vote_average,
   poster_path,
 }) {
+  
   return (
-    <Card sx={{ maxWidth: 345 }}>
+    <Card sx={{ 
+      maxWidth: 750, 
+      margin: 'auto', // Centering the card
+      marginBottom: 10, // Bottom margin for spacing between cards
+      boxShadow: 3, // Optional: adding some shadow for better aesthetics
+    }}>
       <CardMedia
         component="img"
         alt="movie poster"
-        height="250"
+        height="auto"
+        width="auto"
         image={`https://image.tmdb.org/t/p/w500/${poster_path}`}
       />
       <CardContent>

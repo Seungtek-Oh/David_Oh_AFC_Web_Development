@@ -1,12 +1,9 @@
 html, body, #root {
     background-image: url('./assets/background.jpg');
     background-size: cover;
-    color: black;
+    color: whitesmoke;
     height: 100%;
     margin: 0;
     padding: 0;
     text-align: center;
   }
-
-/* .App {
-  } */

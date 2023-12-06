@@ -9,11 +9,11 @@ import {
   IconButton,
 } from "@mui/material";
 import { Search as SearchIcon } from "@mui/icons-material";
-// import { useNavigate } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 
-const MyAppBar = () => {
+const NavBar = () => {
   const [searchValue, setSearchValue] = React.useState("");
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const handleSearchChange = (event) => {
     setSearchValue(event.target.value);
@@ -21,21 +21,23 @@ const MyAppBar = () => {
 
   const handleSearchSubmit = (event) => {
     event.preventDefault();
-    // Add search logic here
-    console.log("Search:", searchValue);
+    navigate(`search/movie?query=${encodeURIComponent(searchValue)}`);
   };
 
-  // const handleHomeClick = () => {
-  //   navigate('/');
-  // };
+  const handleHomeClick = () => {
+    navigate("/");
+  };
 
+  const handleNowPlayingClick = () => {
+    navigate("/now-playing");
+  };
   return (
     <AppBar position="static">
       <Toolbar>
-        <Button color="inherit" onClick={() => console.log("Button 1 clicked")}>
+        <Button color="inherit" onClick={handleHomeClick}>
           My Movie App
         </Button>
-        <Button color="inherit" onClick={() => console.log("Button 2 clicked")}>
+        <Button color="inherit" onClick={handleNowPlayingClick}>
           Now Playing
         </Button>
         <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
@@ -77,4 +79,4 @@ const MyAppBar = () => {
   );
 };
 
-export default MyAppBar;
+export default NavBar;

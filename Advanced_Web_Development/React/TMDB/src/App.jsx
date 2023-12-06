@@ -1,9 +1,10 @@
 import "./App.css";
 import Error from "./components/Error";
+import Home from "./components/Home";
 import NavBar from "./components/NavBar";
 import React from "react";
 import Results from "./components/Results";
-import { Routes, Route, BrowserRouter as Router } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@mui/material/styles";
 import theme from "./components/ui/Theme";
 
@@ -15,13 +16,19 @@ const App = () => {
       <div className="App">
         <div className="content">
           <ThemeProvider theme={theme}>
-            <NavBar />
             <Router>
+              <NavBar />
               <Routes>
-                <Route path="/" />
-                <Route path="/movie" element={<Results apiKey={apiKey} />} />
+                <Route path="/" element={<Home />} />
+                <Route
+                  path="/now-playing"
+                  element={<Results apiKey={apiKey} />}
+                />
                 <Route path="*" element={<Error />} />
-                <Route path="/search/movie" element={<Results />} />
+                <Route
+                  path="/search/movie"
+                  element={<Results apiKey={apiKey} />}
+                />
               </Routes>
             </Router>
           </ThemeProvider>
