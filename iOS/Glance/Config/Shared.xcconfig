@@ -1,0 +1,18 @@
+// Shared build settings for every target.
+//
+// Secrets.xcconfig is git-ignored. Copy Secrets.example.xcconfig to
+// Secrets.xcconfig and fill in your own OAuth client IDs before building
+// the Google / Outlook sync. The `#include?` form makes the file optional,
+// so the project still builds (with cloud sync disabled) without it.
+
+APP_BUNDLE_ID = com.davidoh.glance
+APP_GROUP_ID = group.com.davidoh.glance
+KEYCHAIN_ACCESS_GROUP_SUFFIX = com.davidoh.glance
+
+// Overridden by Secrets.xcconfig when present.
+GOOGLE_CLIENT_ID =
+GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.placeholder
+MICROSOFT_CLIENT_ID =
+MICROSOFT_TENANT = common
+
+#include? "Secrets.xcconfig"
